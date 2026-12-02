@@ -1,9 +1,7 @@
 package com.restaurant.restaurantmanagement.Repo;
 
 import com.restaurant.restaurantmanagement.Model.DiningTable;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +26,5 @@ public interface IDiningTableRepo extends JpaRepository<DiningTable, Long> {
 
     // Loads the table and locks its row until the transaction ends (SELECT ... FOR UPDATE).
     // Stops two waiters from taking the same table at the same moment.
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<DiningTable> findWithLockByTableId(Long tableId);
 }
