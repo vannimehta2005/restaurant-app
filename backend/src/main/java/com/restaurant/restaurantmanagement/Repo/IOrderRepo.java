@@ -1,9 +1,7 @@
 package com.restaurant.restaurantmanagement.Repo;
 
 import com.restaurant.restaurantmanagement.Model.Order;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -44,7 +42,6 @@ public interface IOrderRepo extends JpaRepository<Order, Long> {
 
     // Loads the order and locks its row until the transaction ends (SELECT ... FOR UPDATE).
     // Used wherever two requests could change the same order at once (accept, status, payment...).
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Order> findWithLockByOrderId(Long orderId);
 
     List<Order> findAllByOrderByPlacedAtDesc();
